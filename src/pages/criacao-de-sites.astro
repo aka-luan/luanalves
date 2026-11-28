@@ -38,6 +38,7 @@ const solutionItems = [
     image: '/assets/tresor-home.webp',
     tags: ['SEO', 'Credibilidade', 'Celular'],
     href: '/site-institucional/',
+    ctaLabel: 'Ver site institucional',
   },
   {
     icon: 'ads_click',
@@ -46,6 +47,7 @@ const solutionItems = [
     image: '/assets/skyrocket-home.webp',
     tags: ['Lead', 'Velocidade', 'Conversão'],
     href: '/landing-page/',
+    ctaLabel: 'Ver landing page',
   },
   {
     icon: 'article',
@@ -54,6 +56,7 @@ const solutionItems = [
     image: '/assets/poliana-bentes-home.webp',
     tags: ['Editorial', 'SEO técnico', 'Performance'],
     href: '/blog-profissional/',
+    ctaLabel: 'Ver blog profissional',
   },
 ];
 
@@ -183,6 +186,11 @@ const differentialItems = [
 ];
 
 const faqItems = [
+  {
+    question: 'Você é desenvolvedor de sites freelancer?',
+    answer:
+      'Sim. Trabalho de forma independente como desenvolvedor de sites freelancer, atendendo empresas de Belém e de todo o Brasil. Você fala diretamente comigo do diagnóstico à publicação, sem intermediários, com escopo, etapas e prazo definidos na proposta.',
+  },
   ...projectScopeFaq,
   {
     question: 'O site será responsivo?',
@@ -204,7 +212,7 @@ const creationServiceSchema = [
     '@id': 'https://luanalves.com.br/criacao-de-sites/#service',
     name: 'Criação de sites',
     description:
-      'Criação de sites institucionais, blogs e landing pages para empresas, com SEO técnico, layout para celular e contato pelo WhatsApp.',
+      'Crio sites institucionais, blogs e landing pages para empresas, com SEO técnico, layout para celular e caminho direto para o WhatsApp. Atendimento direto, de Belém para todo o Brasil.',
     url: 'https://luanalves.com.br/criacao-de-sites/',
     provider: {
       '@id': 'https://luanalves.com.br/#business',
@@ -225,8 +233,8 @@ const creationServiceSchema = [
 
 <BaseLayout
   namespace='criacao-de-sites'
-  title='Criação de sites | Luan Alves'
-  description='Criação de sites institucionais, blogs e landing pages para empresas, com SEO técnico, layout para celular e contato pelo WhatsApp.'
+  title='Desenvolvedor de sites para empresas: institucional, blog e landing page | Luan Alves'
+  description='Crio sites institucionais, blogs e landing pages para empresas, com SEO técnico, layout para celular e caminho direto para o WhatsApp. Atendimento direto, de Belém para todo o Brasil.'
   canonicalPath='/criacao-de-sites/'
   schema={creationServiceSchema}>
   <main class='site-creation-page'>
@@ -246,15 +254,16 @@ const creationServiceSchema = [
 
           <h1
             id='creation-hero-title'>
-            Seu site precisa
-            <em>facilitar o contato.</em>
+            Desenvolvedor de sites
+            <em>para empresas.</em>
           </h1>
 
           <p
             class='creation-lead editorial-lead'>
             Crio sites institucionais, blogs e landing pages para empresas que
-            querem apresentar serviços com clareza e receber pedidos de
-            orçamento pelo WhatsApp.
+            precisam apresentar serviços com clareza e receber pedidos de
+            orçamento pelo WhatsApp. Você fala direto comigo, de Belém para
+            todo o Brasil.
           </p>
 
           <div class='creation-actions'>
@@ -371,7 +380,7 @@ const creationServiceSchema = [
                   <a
                     class='button button-outline button-compact solution-card__cta'
                     href={item.href}>
-                    <span>Ver detalhes</span>
+                    <span>{item.ctaLabel}</span>
                     <span class='material-symbols-outlined' aria-hidden='true'>
                       north_east
                     </span>
@@ -588,8 +597,14 @@ const creationServiceSchema = [
             desenvolvimento, SEO técnico, performance e caminhos para contato.
             As páginas e seções são definidas na proposta.
           </p>
-          <p class='editorial-lead'>
+          <p class='included-lead editorial-lead'>
             {projectExtensionsCopy}
+          </p>
+          <p class='included-lead editorial-lead'>
+            Se ainda está comparando tecnologia ou faixa de investimento, leia os guias sobre
+            <a class='creation-inline-link' href='/insights/criacao-de-site-wordpress-ou-sob-medida/'>WordPress ou sob medida</a>
+            e
+            <a class='creation-inline-link' href='/insights/quanto-custa-um-site-profissional/'>quanto custa um site profissional</a>.
           </p>
         </div>
 
@@ -647,7 +662,10 @@ const creationServiceSchema = [
             <p
               class='differentials-lead editorial-lead'>
               Você fala com quem planeja, desenha e desenvolve o site, sem
-              intermediários.
+              intermediários. Atendo empresas em todo o Brasil e tenho uma página dedicada à
+              <a class='creation-inline-link' href='/criacao-de-sites-belem/'>criação de sites em Belém</a>.
+              Para conhecer meu processo e minha stack, veja a página
+              <a class='creation-inline-link' href='/sobre/'>sobre mim</a>.
             </p>
           </div>
 
@@ -869,6 +887,27 @@ const creationServiceSchema = [
     font-weight: 400;
     line-height: 1.68;
     text-wrap: pretty;
+  }
+
+  .creation-inline-link {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: rgba(229, 196, 135, 0.45);
+    text-underline-offset: 0.25em;
+    transition:
+      color var(--duration-hover) ease,
+      text-decoration-color var(--duration-hover) ease;
+  }
+
+  .creation-inline-link:hover,
+  .creation-inline-link:focus-visible {
+    color: #f5f2ef;
+    text-decoration-color: #f5f2ef;
+  }
+
+  .creation-inline-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
   }
 
   .creation-actions {
@@ -3236,8 +3275,8 @@ const creationServiceSchema = [
     }
 
     .creation-hero h1 {
-      max-width: 10ch;
-      font-size: clamp(3.55rem, 13vw, 5.7rem);
+      max-width: 14ch;
+      font-size: clamp(3.2rem, 10.2vw, 5.2rem);
     }
 
     .creation-lead {
@@ -3703,7 +3742,7 @@ const creationServiceSchema = [
     }
 
     .creation-hero h1 {
-      font-size: clamp(2.65rem, 13.4vw, 3.42rem);
+      font-size: clamp(2.45rem, 11.2vw, 3.35rem);
       letter-spacing: -0.05em;
     }
 
