@@ -1980,15 +1980,16 @@ const cltMlcInsight: InsightPublishedPost = {
 };
 
 const wordpressSobMedidaInsight: InsightPublishedPost = {
-  title: 'Criação de site: WordPress ou sob medida? Como escolher',
+  title: 'WordPress ou site sob medida? Como um criador de sites deve escolher',
   excerpt:
     'Uma comparação direta entre WordPress e site sob medida em edição de conteúdo, manutenção, plugins, segurança, velocidade e estrutura de custos.',
   description:
-    'WordPress ou site sob medida? Compare edição de conteúdo, manutenção, plugins, segurança, velocidade e custos para decidir como o site da sua empresa será criado.',
+    'Compare WordPress e site sob medida em edição de conteúdo, plugins, segurança, velocidade e custos em 2 a 3 anos. Para quem publica toda semana e para quem só atualiza o site algumas vezes por ano.',
   category: 'Estrutura',
   categorySlug: 'desenvolvimento',
   date: '11 nov. 2026',
   isoDate: '2026-11-11',
+  updatedIsoDate: '2026-11-28',
   readTime: '9 min',
   slug: 'criacao-de-site-wordpress-ou-sob-medida',
   tags: ['WordPress', 'Site sob medida', 'CMS', 'Manutenção'],
@@ -2004,7 +2005,7 @@ const wordpressSobMedidaInsight: InsightPublishedPost = {
   content: [
     {
       type: 'paragraph',
-      text: 'WordPress costuma ser a melhor escolha quando a equipe da empresa vai editar o site com frequência, publicar muito conteúdo ou usar plugins que já resolvem uma necessidade conhecida, como uma loja virtual. Um site sob medida costuma compensar quando as páginas mudam pouco, quando o design foge de um tema pronto e quando velocidade, SEO técnico e baixa manutenção pesam mais do que a edição pelo painel.',
+      text: 'Quem compara WordPress e site sob medida ao atuar como criador de sites ou ao contratar um projeto costuma esbarrar na mesma dúvida: qual caminho sustenta melhor a rotina da empresa em dois a três anos. O WordPress costuma ser a melhor escolha quando a equipe vai editar o site com frequência, publicar conteúdo toda semana ou usar plugins que já resolvem uma necessidade conhecida, como uma loja virtual. Já um site sob medida compensa quando as páginas mudam poucas vezes por ano, o design foge de um tema pronto e velocidade, SEO técnico e baixa manutenção pesam mais do que a edição pelo painel.',
     },
     {
       type: 'paragraph',
@@ -2014,7 +2015,7 @@ const wordpressSobMedidaInsight: InsightPublishedPost = {
       type: 'heading',
       id: 'o-que-significa-cada-opcao',
       level: 2,
-      text: 'O que significa WordPress e o que significa sob medida',
+      text: 'O que é WordPress e o que é sob medida',
     },
     {
       type: 'paragraph',
@@ -2062,7 +2063,7 @@ const wordpressSobMedidaInsight: InsightPublishedPost = {
       type: 'heading',
       id: 'quando-o-site-sob-medida-compensa',
       level: 2,
-      text: 'Quando o site sob medida compensa',
+      text: 'Quando o sob medida compensa',
     },
     {
       type: 'list',
@@ -2106,7 +2107,7 @@ const wordpressSobMedidaInsight: InsightPublishedPost = {
       type: 'heading',
       id: 'o-meio-termo-cms-no-site-sob-medida',
       level: 2,
-      text: 'O meio-termo: CMS configurado para o site sob medida',
+      text: 'O meio-termo: CMS no site sob medida',
     },
     {
       type: 'paragraph',
@@ -2157,7 +2158,7 @@ const wordpressSobMedidaInsight: InsightPublishedPost = {
     },
     {
       type: 'paragraph',
-      text: 'Se a empresa quer estudar o assunto de forma mais ampla, o texto sobre <a href="/insights/como-escolher-desenvolvedor-web-freelancer/">como escolher um desenvolvedor web freelancer</a> traz perguntas para conferir antes de fechar a contratação.',
+      text: 'Se a empresa quer estudar o assunto de forma mais ampla, o texto sobre <a href="/insights/como-escolher-desenvolvedor-web-freelancer/">como escolher um desenvolvedor web freelancer</a> traz perguntas para conferir antes de fechar a contratação. Para quem busca referência local, o guia sobre <a href="/insights/como-escolher-quem-cria-site-em-belem/">como escolher quem cria site em Belém</a> também detalha o que comparar na proposta.',
     },
     {
       type: 'heading',
@@ -2217,6 +2218,11 @@ const wordpressSobMedidaInsight: InsightPublishedPost = {
           href: '/criacao-de-sites/',
           label: 'Criação de sites',
           text: 'Conheça os formatos de site que desenvolvo e como escopo e etapas são definidos na proposta.',
+        },
+        {
+          href: '/portfolio/',
+          label: 'Portfólio',
+          text: 'Veja projetos publicados com estrutura sob medida, blog e CMS configurado conforme o escopo.',
         },
         {
           href: '/portfolio/urbem/',
