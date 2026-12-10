@@ -23,6 +23,30 @@ export interface ServiceAreaServed {
   name: string;
 }
 
+export interface ServiceProofConfig {
+  id?: string;
+  eyebrow?: string;
+  projectSlug: string;
+  title: string;
+  copy: string;
+  limitation: string;
+}
+
+export interface ServiceGuideItem {
+  label: string;
+  value?: string;
+  copy: string;
+}
+
+export interface ServiceGuideSection {
+  id: string;
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+  items?: ServiceGuideItem[];
+  links?: { href: string; label: string }[];
+}
+
 export interface ServicePageContent {
   slug: string;
   areaServed?: ServiceAreaServed | ServiceAreaServed[];
@@ -32,11 +56,12 @@ export interface ServicePageContent {
     links: { href: string; label: string }[];
   };
   relatedInsightSlugs: string[];
-  proof: {
-    projectSlug: string;
-    title: string;
-    copy: string;
-    limitation: string;
+  proof: ServiceProofConfig;
+  secondaryProof?: ServiceProofConfig;
+  guideSections?: {
+    beforeCta?: ServiceGuideSection;
+    afterProcess?: ServiceGuideSection;
+    afterDifferentials?: ServiceGuideSection;
   };
   namespace: string;
   title: string;
@@ -601,15 +626,121 @@ export const servicePages: Record<string, ServicePageContent> = {
     },
     proof: {
       projectSlug: 'poliana-bentes',
-      title: 'Um projeto para comunicar atuação no Pará.',
+      title: 'Um projeto para comunicar atuação em Belém e no Pará.',
       copy: 'A BNTS / Poliana Bentes é uma consultoria sediada em Belém que atua em todo o Pará com relações institucionais e governamentais. Desenvolvi o site, o blog e o CMS a partir do design e da copy da Parawara Design.',
       limitation: 'A referência local está na atuação da consultoria e na entrega apresentada. Não há métricas de posição local ou volume de leads atribuídas ao projeto.',
     },
+    secondaryProof: {
+      id: 'portfolio-tresor',
+      eyebrow: 'Portfólio · Trésor Incorporações',
+      projectSlug: 'tresor-incorporacoes',
+      title: 'Caso Trésor Incorporações no portfólio.',
+      copy: 'A Trésor Incorporações é uma incorporadora de alto padrão de Niterói (RJ). Fiz o desenvolvimento e as animações do site institucional, com páginas da marca, dos empreendimentos e de contato, layout responsivo e atalhos para Instagram, YouTube e WhatsApp.',
+      limitation: 'A Trésor fica em Niterói (RJ), não em Belém; o projeto entra aqui como referência do padrão visual e técnico entregue. Não há métricas de vendas ou leads atribuídas ao case.',
+    },
+    guideSections: {
+      beforeCta: {
+        id: 'investimento',
+        eyebrow: 'Preço e investimento',
+        title: 'Quanto custa a criação de sites em Belém?',
+        paragraphs: [
+          'O valor do site depende do formato, do número de páginas, dos materiais disponíveis e das integrações necessárias. Alinhamos objetivo e entregas pelo WhatsApp antes de fechar a proposta por escrito.',
+          'Como referência do que costuma aparecer em propostas no mercado brasileiro em 2026, uma landing page simples varia de R$ 800 a R$ 2.500, um site institucional vai de R$ 2.000 a R$ 8.000 e um blog profissional fica entre R$ 2.500 e R$ 10.000. Projetos com CMS customizado, catálogo avançado ou outras integrações sobem conforme o escopo. Domínio, hospedagem e ferramentas externas ficam separados do desenvolvimento.',
+        ],
+        items: [
+          {
+            label: 'Landing page',
+            value: 'Escopo enxuto',
+            copy: 'Página única focada em uma campanha ou oferta específica, com mensagem direta e botão de WhatsApp.',
+          },
+          {
+            label: 'Site institucional',
+            value: 'Escopo intermediário',
+            copy: 'Estrutura com páginas como empresa, serviços, projetos e contato definidas na proposta, com base de SEO local e layout para celular.',
+          },
+          {
+            label: 'Blog, CMS e integrações',
+            value: 'Extensões opcionais',
+            copy: 'Estrutura editorial, painel de edição, mapas, formulários avançados ou ferramentas externas orçados conforme a necessidade.',
+          },
+        ],
+        links: [
+          {
+            href: '/insights/quanto-custa-um-site-profissional/',
+            label: 'Ver faixas de preço detalhadas em quanto custa um site profissional',
+          },
+        ],
+      },
+      afterProcess: {
+        id: 'prazo',
+        eyebrow: 'Prazo de entrega',
+        title: 'Quanto tempo leva para criar um site em Belém?',
+        paragraphs: [
+          'Nos projetos que conduzo, o prazo vai de poucos dias úteis para uma landing page a algumas semanas para um site institucional completo. O cronograma entra na proposta depois de alinharmos as páginas, os materiais disponíveis e as etapas de aprovação.',
+          'O que mais acelera ou atrasa a publicação é o material inicial e a velocidade dos retornos. Quando textos, fotos e dados da empresa já estão organizados, o projeto avança sem pausas.',
+        ],
+        items: [
+          {
+            label: 'Landing page',
+            value: '3 a 10 dias úteis',
+            copy: 'Página única para campanha ou oferta específica, quando conteúdo e aprovações andam sem atrasos.',
+          },
+          {
+            label: 'Site institucional',
+            value: '2 a 8 semanas',
+            copy: 'Projetos básicos costumam levar de 2 a 4 semanas; estruturas mais completas, de 4 a 8 semanas.',
+          },
+          {
+            label: 'Blog ou CMS personalizado',
+            value: '3 a 10 semanas',
+            copy: 'Blog profissional leva de 3 a 6 semanas; sites com CMS customizado variam de 4 a 10 semanas conforme as regras de edição.',
+          },
+        ],
+        links: [
+          {
+            href: '/insights/quanto-tempo-leva-para-criar-um-site-profissional/',
+            label: 'Ver o cronograma por etapa em quanto tempo leva para criar um site profissional',
+          },
+        ],
+      },
+      afterDifferentials: {
+        id: 'como-escolher',
+        eyebrow: 'Critérios de escolha',
+        title: 'Como escolher quem cria seu site em Belém',
+        paragraphs: [
+          'Estar na mesma cidade ajuda a entender o contexto de Belém e da região metropolitana, mas não substitui projetos publicados, proposta clara e execução técnica. Antes de contratar um freelancer ou agência, confira quatro pontos práticos.',
+        ],
+        items: [
+          {
+            label: 'Sites no ar no celular',
+            copy: 'Peça endereços publicados em vez de só prints. Abra no celular, teste o menu, o carregamento no 4G e o botão de WhatsApp, e pergunte qual foi a participação real em cada projeto.',
+          },
+          {
+            label: 'Atendimento e acesso direto',
+            copy: 'Confirme com quem você vai falar durante o projeto e se quem responde no WhatsApp é a mesma pessoa que desenha e programa o site.',
+          },
+          {
+            label: 'Contas no nome da empresa',
+            copy: 'Domínio, hospedagem, analytics e Perfil da Empresa no Google devem ficar na conta da sua empresa, com nome, telefone e área de atendimento iguais aos do site.',
+          },
+          {
+            label: 'Proposta por escrito',
+            copy: 'A proposta precisa listar páginas, prazo, etapas de aprovação, rodadas de revisão, forma de atualização e suporte pós-publicação. Desconfie de promessa de primeiro lugar no Google.',
+          },
+        ],
+        links: [
+          {
+            href: '/insights/como-escolher-quem-cria-site-em-belem/',
+            label: 'Ler o guia completo sobre como escolher quem cria site em Belém',
+          },
+        ],
+      },
+    },
     relatedInsightSlugs: ['como-escolher-quem-cria-site-em-belem', 'como-escolher-desenvolvedor-web-freelancer'],
     namespace: 'criacao-de-sites-belem',
-    title: 'Criação de sites em Belém | Luan Alves',
+    title: 'Criação de sites em Belém (PA) | Luan Alves',
     description:
-      'Criação de sites em Belém para empresas que querem apresentar serviços e região de atendimento, com SEO local e contato pelo WhatsApp.',
+      'Criação de sites em Belém (PA) para empresas. Site institucional, blog e landing page com SEO local, prazo definido na proposta e contato pelo WhatsApp.',
     canonicalPath: '/criacao-de-sites-belem/',
     serviceName: 'Criação de sites em Belém',
     whatsappHref: buildWhatsappHref(
@@ -621,7 +752,7 @@ export const servicePages: Record<string, ServicePageContent> = {
       title:
         'Criação de sites em Belém para empresas da cidade e da região metropolitana',
       accent: 'região metropolitana',
-      copy: 'Atendo diretamente de Belém, com processo remoto. Organizo conteúdo, design e desenvolvimento para apresentar os serviços de empresas da cidade e região metropolitana e facilitar o contato pelo WhatsApp.',
+      copy: 'Atendo diretamente de Belém (PA), com processo remoto. Organizo conteúdo, design e desenvolvimento para apresentar os serviços da sua empresa, preparar a base de SEO local e facilitar o contato pelo WhatsApp.',
       ctaLabel: 'Quero criar meu site em Belém',
       secondaryLabel: 'Ver portfólio',
       secondaryHref: '#portfolio',
