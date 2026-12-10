@@ -1,22 +1,30 @@
 ---
 import { portfolioProjects } from '../../data/site';
-import type { ServicePageContent } from '../../data/servicePages';
+import type { ServiceProofConfig } from '../../data/servicePages';
 
 interface Props {
-  proof: ServicePageContent['proof'];
+  proof: ServiceProofConfig;
+  compactTop?: boolean;
+  showMoreLink?: boolean;
 }
 
-const { proof } = Astro.props;
+const { proof, compactTop = false, showMoreLink = true } = Astro.props;
 const project = portfolioProjects.find((item) => item.slug === proof.projectSlug);
 if (!project) throw new Error(`Missing service proof case: ${proof.projectSlug}`);
 const caseHref = `/portfolio/${project.slug}/`;
+const sectionId = proof.id ?? 'portfolio';
+const headingId = sectionId === 'portfolio' ? 'service-proof-title' : `${sectionId}-title`;
+const eyebrow = proof.eyebrow ?? `Projeto de referência · ${project.client}`;
 ---
 
-<section class='service-proof section' id='portfolio' aria-labelledby='service-proof-title'>
+<section
+  class:list={['service-proof', 'section', { 'service-proof--compact-top': compactTop }]}
+  id={sectionId}
+  aria-labelledby={headingId}>
   <div class='container service-proof__inner'>
     <div class='service-proof__heading'>
-      <p class='editorial-eyebrow'>Projeto de referência · {project.client}</p>
-      <h2 id='service-proof-title'>{proof.title}</h2>
+      <p class='editorial-eyebrow'>{eyebrow}</p>
+      <h2 id={headingId}>{proof.title}</h2>
       <p>{proof.copy}</p>
     </div>
     <a class='service-proof__image' href={caseHref} aria-label={`Conhecer o case ${project.title}`}>
@@ -36,13 +44,18 @@ const caseHref = `/portfolio/${project.slug}/`;
         Conhecer o case
         <span class='material-symbols-outlined' aria-hidden='true'>arrow_forward</span>
       </a>
-      <a class='service-proof__more' href='/portfolio/'>Ver outros projetos</a>
+      {showMoreLink && <a class='service-proof__more' href='/portfolio/'>Ver outros projetos</a>}
     </div>
   </div>
 </section>
 
 <style>
   .service-proof { scroll-margin-top: 6rem; padding-inline: clamp(1.25rem, 6.25vw, 5.85rem); }
+  .service-proof--compact-top { padding-top: 0; }
+  .service-proof--compact-top .service-proof__inner {
+    padding-top: clamp(3rem, 5vw, 4.5rem);
+    border-top: 1px solid rgba(229, 218, 207, 0.13);
+  }
   .service-proof__inner {
     display: grid;
     width: min(100%, 78rem);

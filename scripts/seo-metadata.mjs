@@ -6,6 +6,7 @@ const verticalPagesDate = new Date('2026-08-23T00:00:00-03:00');
 const newSearchPagesDate = new Date('2026-11-11T00:00:00-03:00');
 const forwhenCaseDate = new Date('2026-11-01T00:00:00-03:00');
 const serviceHubUpdateDate = new Date('2026-11-28T00:00:00-03:00');
+const belemServiceUpdateDate = new Date('2026-12-10T00:00:00-03:00');
 
 const staticRouteDates = new Map([
   ['/', siteRefreshDate],
@@ -14,7 +15,7 @@ const staticRouteDates = new Map([
   ['/site-institucional/', siteRefreshDate],
   ['/landing-page/', siteRefreshDate],
   ['/blog-profissional/', siteRefreshDate],
-  ['/criacao-de-sites-belem/', siteRefreshDate],
+  ['/criacao-de-sites-belem/', belemServiceUpdateDate],
   ['/criacao-de-sites-manaus/', newSearchPagesDate],
   ['/site-para-incorporadora/', verticalPagesDate],
   ['/site-para-construtora/', verticalPagesDate],
